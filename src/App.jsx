@@ -4,22 +4,26 @@ import { useState, useEffect } from 'react'
 import UserProfile from './components/UserProfile/UserProfile'
 
 function App() {
-  const [user,setUser] = useState(null);
+  const [users,setUsers] = useState([]);
 
   useEffect(() => {
     fetch('/data/users.json')
       .then(res => res.json())
-      .then(data => setUser(data.user))
+      .then(data => {
+        const allUsers = data.map(item => item.user);
+        setUsers(allUsers);
+      })
       .catch(err => console.error("Ошибка загрузки мока", err));
   }, []);
-  
-  if (!user) {
-    return <div>Загрузка профиля...</div>;
+  if (users.length === 0) {
+    return <div>Загрузка профилей...</div>;
   }
   return(
-    <>
-    <UserProfile name={user.name} email={user.email} avatar={user.avatarUrl} bio={user.bio}  />
-    </>
+    <div className='container'>
+    {users.map((user) => {
+      return <UserProfile key={user.id} name={user.name} email={user.email} avatar={user.avatarUrl} bio={user.bio}  />
+    })}
+</div>
   )
 }
 
