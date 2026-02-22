@@ -1,14 +1,24 @@
 import './App.css'
-
-const people = ['Creola Katherine Johnson: mathematician',  'Mario José Molina-Pasquel Henríquez: chemist',  'Mohammad Abdus Salam: physicist',  'Percy Lavon Julian: chemist',  'Subrahmanyan Chandrasekhar: astrophysicist'];
-
+//import userData from '../'
+import { useState, useEffect } from 'react'
+import UserProfile from './components/UserProfile/UserProfile'
 
 function App() {
+  const [user,setUser] = useState(null);
+
+  useEffect(() => {
+    fetch('/data/users.json')
+      .then(res => res.json())
+      .then(data => setUser(data.user))
+      .catch(err => console.error("Ошибка загрузки мока", err));
+  }, []);
+  
+  if (!user) {
+    return <div>Загрузка профиля...</div>;
+  }
   return(
     <>
-    <ul>
-      {people.map((person) => <li>{person}</li>)}
-    </ul>
+    <UserProfile name={user.name} email={user.email} avatar={user.avatarUrl} bio={user.bio}  />
     </>
   )
 }
