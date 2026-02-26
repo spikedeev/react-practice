@@ -1,11 +1,11 @@
 // App.jsx
 import './App.css';
-import AccessMessage from '../components/AccessMessage';
+import Greeting from '../components/Greeting';
 
 function App() {
   return (
 <>
-<AccessMessage age={12}/>
+<Greeting />
 </>
   );
 }
