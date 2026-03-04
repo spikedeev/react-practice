@@ -1,12 +1,13 @@
 // App.jsx
 import './App.css';
-import Greeting from '../components/Greeting';
+import Modal from '../components/Modal';
+
 
 function App() {
   return (
-<>
-<Greeting />
-</>
+    <Modal title='О нас'>
+  <p>Наша команда разрабатывает образовательные проекты на React.</p>
+    </Modal>
   );
 }
 
